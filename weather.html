@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Document</title>
+     <link rel="stylesheet" href="weather.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+          <link rel="preconnect" href="https://fonts.googleapis.com">
+     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+     <link href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@1..900&display=swap" rel="stylesheet">
+</head>
+    <script>
+        window.addEventListener("wheel",(e)=>{
+            if(e.ctrlKey) e.preventDefault();
+        }, {passive: false});
+
+        window.addEventListener("touchmove",(e)=>{
+            if(e.scale !==undefined && e.scale!== 1)
+            e.preventDefault();
+        }, {passive:false});
+
+        window.addEventListener("keydown", (e)=>{
+            if((e.ctrlKey && (e.key === "+" || e.key === "-" || e.key === "=")) ||
+            (e.metaKey && (e.key ==="+" || e.key ==="-" || e.key === "="))
+        ){
+            e.preventDefault();
+        }
+        });
+    </script>
+<body>
+     <div class="app">
+
+     <img class="bg" src="/partly-cloudy.jpg" alt="">
+
+     <h1 class="title">KYW - Know Your Weather</h1>
+
+     <div class="weather-container">
+          <div class="left-container">
+               <img src="/partly-cloudy.jpg" alt="clear">
+               <div class="condition">
+               <h1>-- <span>°C</span></h1>
+               <div class="city-time">
+                    <h3>Lagos</h3>
+                    <p>
+                         <span id="date">Monday 9 Jan 2026</span>
+                    </p>
+               </div>
+               <div class="icon-text">
+                    <span id="icon">🌥</span>
+                    <p id="icon-text">Partly-Cloudy</p>
+               </div>
+          </div>
+     </div>
+     </div>
+     <div class="right-container">
+          <div class="location">
+               <div class="search">
+
+                    <button id="btn">Search</button>
+
+                    <div class="search-Icon" id="search">
+                    <input type="text" placeholder="Search City" id="">
+                    <i class="fa fa-search searc"></i>
+                    </div>
+
+          </div>
+               <div class="loc">
+               <h3>Another Location</h3>
+               <div class="border-line"></div>
+
+               <div class="cities">
+                   <ul> 
+                    <li>Victoria Island</li>
+                    <li>Lekki</li>
+                    <li>Epe</li>
+                    <li>Warri</li>
+                   </ul>
+               </div>
+               <div class="we">🌥</div>
+               </div>
+
+          </div>
+          <div class="details">
+               <div class="sum">
+               <div><p> Pressure:</p> <span id="pressure"></span></div>
+               <div><p>Visibility:</p> <span id="visibility"></span></div>
+               <div><p> Clouds:</p> <span id="clouds"></span></div>
+               <div><p>Rain:</p> <span id="rain"></span></div>
+               </div>
+          </div>
+     </div>
+     </div>
+     <script src="/weather.js"></script>
+</body>
+</html>
